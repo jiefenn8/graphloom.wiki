@@ -1,13 +1,13 @@
-Welcome to the graphloom wiki!
+Welcome to the GraphLoom Wiki. 
 
-GraphLoom Roadmap: 
+## GraphLoom Roadmap: 
 * Full R2RML implementation.
 * RDF output API:
   * RDF syntax file support.
   * TripleStore support.
 * RML support.
 
-R2RML Implementation Status:
+## R2RML Implementation Status:
 
 | Keys: |                                  |
 |-------|:--------------------------------:|
