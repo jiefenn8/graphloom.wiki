@@ -4,6 +4,8 @@ _As GraphLoom is still in its early development stage. The current API or state 
 
 # Quick rundown
 
+This is a more detailed run down of how the API functions and what to do to make it all work. As stated above, the early development stage means that this API will only have basic functionality till further on.
+
 ## Setting up your database interface
 
 In order for GraphLoom to fetch the appropriate data from your database. You must provide an implementation using the InputSource interface. The implementation should handle all the necessary setup and connection to the data source; and provide access for the mapper to retrieve data using the functions in InputSource. 
