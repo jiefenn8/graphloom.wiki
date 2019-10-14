@@ -75,4 +75,16 @@ Model rdfDataset = mapper.mapToGraph(myRelationDatabase, myR2RmlMap);
 
 ## The world is yours! 
 
-If everything went well, you now have a partial or full RDF dataset of your database. With RDF, you can now explore through your dataset in ways not possible before from the increased flexible and higher degree of interconnectedness. Have fun exploring!
+If everything went well, you now have a partial or full RDF dataset of your database. With RDF, you can now explore through your dataset in ways not possible before from the increased flexible and higher degree of interconnectedness. 
+
+Since the result is a Jena Model containing the RDF triples. You can use Jena API to further manipulate the Model to RDF file, TripleStore and much more.
+
+* Writing Model to RDF : [https://jena.apache.org/documentation/io/rdf-output.html](https://jena.apache.org/documentation/io/rdf-output.html)
+
+* What is RDF Triplestore : [https://www.ontotext.com/knowledgehub/fundamentals/what-is-rdf-triplestore/](https://www.ontotext.com/knowledgehub/fundamentals/what-is-rdf-triplestore/)
+
+## Other Resources
+
+* Jena RDF API : [https://jena.apache.org/documentation/rdf/index.html](https://jena.apache.org/documentation/rdf/index.html)
+
+* SPARQL : [https://medium.com/virtuoso-blog/what-is-a-sparql-endpoint-and-why-is-it-important-b3c9e6a20a8b](https://medium.com/virtuoso-blog/what-is-a-sparql-endpoint-and-why-is-it-important-b3c9e6a20a8b)
