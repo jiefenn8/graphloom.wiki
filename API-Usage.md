@@ -8,15 +8,15 @@ This is a more detailed run down of how the API functions and what to do to make
 
 ## Setting up your database interface
 
-In order for GraphLoom to fetch the appropriate data from your database. You must provide an implementation using the InputSource interface. The implementation should handle all the necessary setup and connection to the data source; and provide access for the mapper to retrieve data using the functions in InputSource. 
+In order for GraphLoom to fetch the appropriate data from your database. You must provide an implementation using the InputSource interface. The implementation should handle all the necessary setup and connection to the data source; and provide access for the LogicalTable class to retrieve data using the functions in InputSource. 
 
 ```
 InputSource myRelationDatabase = new YourInputSourceImpl();
 ```
 
-The mapper implementation in GraphLoom will retrieve table data using the `getEntityRecords(f)` function from the InputSource interface. The function will return a _list of records_ that are represented by _maps of columns_.
+The mapper implementation in GraphLoom will retrieve source data using the `getEntityRecords(f, i)` function from the InputSource interface. This function query the source for a match of parameter: f and return a collection of _Records_ represented as _EntityRecord_. Parameter: i; is used to determine which batch to return if the InputSource implementation is setup to split the query results into smaller batches for handling. Do note that the LogicalTable will continue to ask for the next batch until the EntityRecord returns an empty collection.
 
-`myRelationDatabase.getEntityRecords("STUDENT");` as an example will return:
+`myRelationDatabase.getEntityRecords("STUDENT", 0);` as an example will return:
 
 `List` of Student records.
 
