@@ -14,28 +14,24 @@ In order for GraphLoom to fetch the appropriate data from your database. You mus
 InputSource myRelationDatabase = new YourInputSourceImpl();
 ```
 
-The mapper implementation in GraphLoom will retrieve source data using the `getEntityRecords(f, i)` function from the InputSource interface. This function queries the source for a match of parameter: f and return a collection of _Records_ represented as _EntityRecord_. 
-
-Parameter: i; is used to determine which batch to return if the InputSource implementation is setup to split the query results into smaller batches for handling. 
-
-Do note that the LogicalTable will continue to ask for the next batch until the EntityRecord returns an empty collection.
+The mapper implementation in GraphLoom will retrieve source data by providing the LogicalTable with an InputSource implementation. From there, the LogicalTable will retrieve the number to batches `calculateNumOfBatches(c)` before requesting for each of them iterate on using `getEntityRecords(f, i)`. This function queries the source for a match of parameter: f and returns the specified batch of: i; as a collection of _Record_ represented by _EntityRecord_. 
 
 `myRelationDatabase.getEntityRecords("STUDENT", 0);` as an example will return:
 
-`List` of Student records.
+`EntityRecord` of Student records.
 
 | index-> | value->  |
 |---------|----------|
 |   0     | record_1 |
 |   1     | record_2 |
 
-`Map` of record_1: 
+`Record` of record_1: 
 
 |KEY->  | ID       | FNAME | LNAME  | DOB        | YEAR |
 |-------|----------|-------|--------|------------|------|
 |VALUE->| 11245721 | JAKE  | WASTON | 10/10/1997 | 2    |
 
-`Map` of record_2:
+`Record` of record_2:
 
 |KEY->  | ID       | FNAME | LNAME  | DOB        | YEAR |
 |-------|----------|-------|--------|------------|------|
