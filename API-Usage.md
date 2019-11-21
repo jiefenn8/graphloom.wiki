@@ -14,7 +14,7 @@ In order for GraphLoom to fetch the appropriate data from your database. You mus
 InputSource myRelationDatabase = new YourInputSourceImpl();
 ```
 
-The mapper implementation in GraphLoom will retrieve source data using the `getEntityRecords(f, i)` function from the InputSource interface. This function query the source for a match of parameter: f and return a collection of _Records_ represented as _EntityRecord_. 
+The mapper implementation in GraphLoom will retrieve source data using the `getEntityRecords(f, i)` function from the InputSource interface. This function queries the source for a match of parameter: f and return a collection of _Records_ represented as _EntityRecord_. 
 
 Parameter: i; is used to determine which batch to return if the InputSource implementation is setup to split the query results into smaller batches for handling. 
 
